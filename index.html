@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini App</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #f5f5f5;
+}
+
+.container {
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 8px;
+    border: none;
+    background: #007bff;
+    color: white;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+input {
+    padding: 10px;
+    margin: 10px;
+    width: 80%;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>My Mini App 🚀</h2>
+
+    <button id="btnPassword">Password Generator</button>
+    <button id="btnQuiz">Quiz Game</button>
+    <button id="btnGuess">Guess Number</button>
+
+    <div id="password" class="card" style="display:none;">
+        <h3>Password Generator</h3>
+        <input type="number" id="length" placeholder="Enter length">
+        <br>
+        <button id="genPass">Generate</button>
+        <p id="passwordResult"></p>
+    </div>
+
+    <div id="quiz" class="card" style="display:none;">
+        <h3>Quiz Game</h3>
+
+        <p>Capital of India?</p>
+        <input id="q1">
+
+        <p>5 + 3 = ?</p>
+        <input id="q2">
+
+        <p>Python is a language? (yes/no)</p>
+        <input id="q3">
+
+        <br>
+        <button id="submitQuiz">Submit</button>
+        <p id="quizResult"></p>
+    </div>
+
+    <div id="guess" class="card" style="display:none;">
+        <h3>Guess the Number (1-50)</h3>
+        <input type="number" id="guessInput" placeholder="Enter your guess">
+        <br>
+        <button id="guessBtn">Guess</button>
+        <button id="resetBtn">Restart</button>
+        <p id="guessResult"></p>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    function showSection(id) {
+        document.getElementById('password').style.display = 'none';
+        document.getElementById('quiz').style.display = 'none';
+        document.getElementById('guess').style.display = 'none';
+        document.getElementById(id).style.display = 'block';
+    }
+
+    document.getElementById("btnPassword").onclick = () => showSection('password');
+    document.getElementById("btnQuiz").onclick = () => showSection('quiz');
+    document.getElementById("btnGuess").onclick = () => showSection('guess');
+
+    document.getElementById("genPass").onclick = function () {
+        let chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ123456789";
+        let length = parseInt(document.getElementById("length").value);
+        let password = "";
+
+        if (!length || length <= 0) {
+            document.getElementById("passwordResult").innerText = "Enter valid length!";
+            return;
+        }
+
+        for (let i = 0; i < length; i++) {
+            password += chars[Math.floor(Math.random() * chars.length)];
+        }
+
+        document.getElementById("passwordResult").innerText = "Password: " + password;
+    };
+
+    document.getElementById("submitQuiz").onclick = function () {
+        let score = 0;
+
+        if (document.getElementById("q1").value.toLowerCase() === "delhi") score++;
+        if (document.getElementById("q2").value === "8") score++;
+        if (document.getElementById("q3").value.toLowerCase() === "yes") score++;
+
+        document.getElementById("quizResult").innerText = "Your Score: " + score + "/3";
+    };
+
+    let number = Math.floor(Math.random() * 50) + 1;
+    let attempts = 0;
+
+    document.getElementById("guessBtn").onclick = function () {
+        let guess = parseInt(document.getElementById("guessInput").value);
+
+        if (!guess || guess < 1 || guess > 50) {
+            document.getElementById("guessResult").innerText = "Enter 1–50!";
+            return;
+        }
+
+        attempts++;
+
+        if (guess === number) {
+            document.getElementById("guessResult").innerText =
+                "🎉 Correct in " + attempts + " attempts!";
+            number = Math.floor(Math.random() * 50) + 1;
+            attempts = 0;
+        } else if (guess < number) {
+            document.getElementById("guessResult").innerText =
+                "Too low! Attempts: " + attempts;
+        } else {
+            document.getElementById("guessResult").innerText =
+                "Too high! Attempts: " + attempts;
+        }
+    };
+
+    document.getElementById("resetBtn").onclick = function () {
+        number = Math.floor(Math.random() * 50) + 1;
+        attempts = 0;
+        document.getElementById("guessResult").innerText = "Game reset!";
+        document.getElementById("guessInput").value = "";
+    };
+
+});
+</script>
+
+</body>
+</html>
